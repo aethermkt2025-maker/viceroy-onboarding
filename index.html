@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Onboarding · Estrategia de leads — Viceroy Playa del Carmen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1f2421; --char:#2c312e; --muted:#6b6f6a; --line:#d9d4cb; --cream:#f6f3ee; --paper:#ffffff;
+  --copper:#a5714c; --copper-soft:#ead9c9; --sage:#8a9a88; --sage-soft:#e3e8e1;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Lato',Helvetica,Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.5;min-height:100vh}
+.wrap{max-width:740px;margin:0 auto;padding:52px 16px 80px}
+header{text-align:center;margin-bottom:20px}
+.kicker{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--copper);font-weight:700}
+h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(28px,6vw,42px);margin:10px 0 4px;letter-spacing:.01em}
+.sub{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;color:var(--muted);font-size:20px;margin:0}
+.rule{height:1px;margin:18px auto;max-width:300px;background:linear-gradient(90deg,transparent,var(--copper),transparent)}
+.progress{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 4px}
+.progress div{height:100%;background:var(--copper);width:0;transition:width .35s}
+.steplabel{font-size:12px;color:var(--muted);text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;justify-content:center}
+.chips button{border:1px solid var(--line);background:var(--paper);color:var(--muted);font:400 12px Lato;border-radius:999px;padding:5px 10px;cursor:pointer}
+.chips button.on{border-color:var(--copper);color:var(--copper);font-weight:700}
+.chips button.done{background:var(--sage-soft);border-color:var(--sage-soft);color:var(--char)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:26px 22px;margin-top:14px}
+h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:27px;margin:0 0 6px}
+.intro{color:var(--muted);font-size:14.5px;margin:0 0 4px}
+.q{margin-top:22px}
+.q label.t{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
+.q .hint{display:block;font-size:12.5px;color:var(--muted);margin:-4px 0 8px}
+input[type=text],input[type=email],input[type=url],input[type=tel],textarea{
+  width:100%;background:var(--cream);border:1px solid var(--line);border-radius:8px;color:var(--ink);font:15px Lato;padding:11px 12px;outline:none;transition:border .2s}
+textarea{min-height:88px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--copper);background:var(--paper)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;transition:all .15s;user-select:none;background:var(--paper)}
+.opt input:checked+span{background:var(--copper);color:#fff;border-color:var(--copper);font-weight:700}
+.opt input:focus-visible+span{outline:2px solid var(--copper);outline-offset:2px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+.btn{border:1px solid var(--char);background:none;color:var(--char);padding:12px 20px;border-radius:8px;font:700 14px Lato;letter-spacing:.04em;cursor:pointer}
+.btn.primary{background:var(--char);color:#fff}
+.btn.wa{background:#25D366;border-color:#25D366;color:#06281a}
+.btn:disabled{opacity:.3;cursor:default}
+.review{white-space:pre-wrap;font-size:13.5px;background:var(--cream);border-radius:8px;padding:14px;max-height:380px;overflow:auto;border:1px solid var(--line)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.note{font-size:12.5px;color:var(--muted);margin-top:12px}
+.saved{font-size:12px;color:var(--sage);opacity:0;transition:opacity .3s;text-align:center;margin-top:8px}
+.saved.on{opacity:1}
+footer{text-align:center;font-size:12px;color:var(--muted);margin-top:28px}
+@media (max-width:480px){.card{padding:20px 14px}.btn{padding:12px 14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Onboarding · Estrategia de leads</div>
+    <h1>Viceroy Residences Playa del Carmen</h1>
+    <p class="sub">Orgánico + pauta en redes sociales</p>
+    <div class="rule"></div>
+  </header>
+
+  <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+  <div class="steplabel" id="steplabel"></div>
+  <div class="chips" id="chips"></div>
+
+  <form id="form" class="card" novalidate></form>
+  <div class="saved" id="saved">Avance guardado en este dispositivo</div>
+  <footer>Preparado por Feli Productor · Las respuestas solo se envían cuando tocas «Enviar por WhatsApp»</footer>
+</div>
+
+<script>
+/* ===== CONFIG ===== */
+const WHATSAPP_NUMBER = "5219841399317"; // 521 + 10 dígitos (México)
+const STORE_KEY = "viceroy-onboarding-v1";
+const TITLE = "Viceroy Playa del Carmen — Onboarding estrategia de leads";
+
+/* type: text | tel | email | url | area | radio | check ; wa = etiqueta corta que llega a WhatsApp */
+const SI_NO = ["Sí","No","No sé"];
+const STEPS = [
+ {title:"Equipo y aprobaciones",
+  intro:"Toma unos 20–25 minutos. Nada es obligatorio: lo que no sepan ahora se queda en blanco y lo vemos en la reunión.",
+  qs:[
+   {id:"name",type:"text",l:"Nombre de quien responde",wa:"Responde"},
+   {id:"role",type:"text",l:"Cargo",wa:"Cargo"},
+   {id:"phone",type:"tel",l:"WhatsApp",wa:"WhatsApp"},
+   {id:"email",type:"email",l:"Correo",wa:"Correo"},
+   {id:"decision",type:"area",l:"¿Quién toma las decisiones de marketing y quién aprueba cada pieza?",h:"Nombres y cargos. Incluye si la marca Viceroy, la desarrolladora o un abogado también revisan.",wa:"Decisores / aprobación"},
+   {id:"approval_time",type:"radio",l:"¿Cuánto tarda hoy en aprobarse una pieza?",o:["Mismo día","1–2 días","3–5 días","Más de una semana","No hay proceso"],wa:"Tiempo de aprobación"},
+   {id:"meet",type:"radio",l:"Cadencia de reuniones que prefieren",o:["Semanal","Quincenal","Mensual"],wa:"Cadencia reuniones"},
+   {id:"devco",type:"text",l:"Desarrolladora, comercializadora y operador (nombres oficiales)",h:"Para citar correctamente en contenido y anuncios",wa:"Desarrolladora / comercializadora"}
+  ]},
+ {title:"El producto",
+  qs:[
+   {id:"stage",type:"radio",l:"Etapa del proyecto",o:["Preventa","En construcción","Entrega inmediata","Mixto"],wa:"Etapa"},
+   {id:"delivery",type:"text",l:"Fecha estimada de entrega",wa:"Entrega"},
+   {id:"inventory",type:"area",l:"Inventario disponible: tipologías, recámaras, m² y unidades por tipo",h:"Ej. 2 rec · 140 m² · 8 unidades",wa:"Inventario"},
+   {id:"prices",type:"area",l:"Rango de precios y precio «desde»",h:"Indica moneda (USD/MXN)",wa:"Precios"},
+   {id:"publish_prices",type:"radio",l:"¿Podemos publicar precios en redes y anuncios?",o:["Sí, el «desde»","Sí, todos","No, solo en llamada","Por definir"],wa:"Publicar precios"},
+   {id:"priority_units",type:"text",l:"¿Qué tipologías urge mover primero?",wa:"Tipologías prioritarias"},
+   {id:"payment",type:"area",l:"Esquemas de pago y financiamiento",h:"Enganche, mensualidades, descuento de contado, crédito, fideicomiso para extranjeros",wa:"Esquemas de pago"},
+   {id:"rental",type:"radio",l:"¿Hay programa de rentas administrado por el operador?",o:["Sí","No","En definición"],wa:"Programa de rentas"},
+   {id:"roi",type:"radio",l:"¿Podemos hablar de rendimientos o plusvalía en contenido?",o:["Sí, con cifras aprobadas","Solo de forma general","No"],wa:"Hablar de ROI"},
+   {id:"amenities",type:"area",l:"Amenidades y servicios de marca que más venden",h:"Lo que el comprador valora más, no la lista completa",wa:"Amenidades clave"},
+   {id:"usp",type:"area",l:"¿Por qué alguien compra aquí y no en otro desarrollo de lujo de Playa?",h:"Los 3 diferenciadores reales",wa:"Diferenciadores"},
+   {id:"competitors",type:"area",l:"Competidores directos (desarrollos y marcas)",wa:"Competencia"}
+  ]},
+ {title:"Metas comerciales",
+  intro:"Con estos números calculamos cuántos leads necesitamos y cuánto cuesta conseguirlos.",
+  qs:[
+   {id:"goal",type:"text",l:"Meta de ventas y plazo",h:"Ej. 40 unidades en 6 meses",wa:"Meta de ventas"},
+   {id:"sales_now",type:"text",l:"Ventas cerradas por mes hoy (promedio)",wa:"Ventas/mes actuales"},
+   {id:"leads_now",type:"text",l:"Leads que reciben por mes hoy y de dónde llegan",wa:"Leads/mes actuales y origen"},
+   {id:"close_rate",type:"text",l:"De cada 10 videollamadas o visitas, ¿cuántas terminan en venta?",wa:"Tasa de cierre"},
+   {id:"cycle",type:"radio",l:"Ciclo de venta típico (primer contacto → firma)",o:["Menos de 1 mes","1–3 meses","3–6 meses","Más de 6 meses"],wa:"Ciclo de venta"},
+   {id:"ticket",type:"text",l:"Ticket promedio de venta",wa:"Ticket promedio"},
+   {id:"cpl_target",type:"text",l:"¿Cuánto están dispuestos a pagar por un lead calificado o por una cita?",wa:"Costo aceptable por lead/cita"},
+   {id:"lead_def",type:"area",l:"¿Qué hace que un lead sea «calificado» para ustedes?",h:"Presupuesto, plazo de compra, país, uso (inversión / vivir / vacacionar)",wa:"Definición de lead calificado"}
+  ]},
+ {title:"Comprador ideal",
+  qs:[
+   {id:"countries",type:"check",l:"¿De dónde vienen los compradores?",o:["México","EE. UU.","Canadá","Europa","Latinoamérica","Otro"],wa:"Países"},
+   {id:"cities",type:"text",l:"Ciudades o estados que más compran",wa:"Ciudades top"},
+   {id:"languages",type:"check",l:"Idiomas del contenido y de los anuncios",o:["Español","Inglés","Francés","Otro"],wa:"Idiomas"},
+   {id:"motive",type:"check",l:"Motivo principal de compra",o:["Inversión / renta","Segunda casa","Vivir / retiro","Patrimonio familiar"],wa:"Motivo de compra"},
+   {id:"profile",type:"area",l:"Describe a tus últimos 3–5 compradores",h:"Edad, profesión, familia, cómo llegaron, qué los convenció",wa:"Últimos compradores"},
+   {id:"objections",type:"area",l:"Objeciones más frecuentes",h:"Precio, confianza, distancia, entrega, inseguridad, impuestos…",wa:"Objeciones"},
+   {id:"faq",type:"area",l:"Preguntas que se repiten en cada llamada",wa:"Preguntas frecuentes"},
+   {id:"not_buyer",type:"area",l:"¿Qué perfiles les hacen perder tiempo?",wa:"Perfiles que no sirven"},
+   {id:"brokers",type:"radio",l:"¿Trabajan con brokers externos?",o:["Sí, es un canal importante","Algunos","No"],wa:"Canal brokers"},
+   {id:"broker_fee",type:"text",l:"Si sí, comisión para brokers",wa:"Comisión brokers"}
+  ]},
+ {title:"Proceso de venta",
+  intro:"Un lead vale lo que tarda en ser atendido. Aquí vemos qué pasa después del clic.",
+  qs:[
+   {id:"cta",type:"radio",l:"Acción principal que queremos del lead",o:["Videollamada 10–15 min","Visita a la sala de ventas","WhatsApp","Descargar brochure","Combinación"],wa:"CTA principal"},
+   {id:"who_answers",type:"area",l:"¿Quién atiende los leads? Nombres, idiomas y horarios",wa:"Quién atiende"},
+   {id:"response",type:"radio",l:"Tiempo de respuesta actual a un lead nuevo",o:["Menos de 5 min","Menos de 1 hora","Mismo día","Más de un día","No lo medimos"],wa:"Tiempo de respuesta"},
+   {id:"crm",type:"radio",l:"¿Usan CRM?",o:["HubSpot","Salesforce","Kommo","Zoho","Excel / Sheets","Ninguno","Otro"],wa:"CRM"},
+   {id:"crm_more",type:"text",l:"Si es otro o hay detalle (quién lo usa, si está al día)",wa:"CRM detalle"},
+   {id:"wa_business",type:"radio",l:"¿Tienen WhatsApp Business o API para ventas?",o:["WhatsApp Business app","WhatsApp API","Personal","No"],wa:"WhatsApp ventas"},
+   {id:"booking",type:"radio",l:"¿Tienen agenda en línea para las videollamadas?",o:["Calendly","Google Calendar","Otra","No"],wa:"Agenda en línea"},
+   {id:"followup",type:"area",l:"¿Qué pasa con un lead que no compra en la primera llamada?",h:"Seguimiento, correos, newsletters, nada",wa:"Seguimiento"},
+   {id:"tracking_sales",type:"radio",l:"¿Pueden decirnos qué leads terminaron en venta (para optimizar la pauta)?",o:SI_NO,wa:"Retroalimentan ventas"}
+  ]},
+ {title:"Redes y contenido orgánico",
+  qs:[
+   {id:"socials",type:"area",l:"Cuentas existentes y usuario",h:"Instagram, Facebook, TikTok, YouTube, LinkedIn…",wa:"Cuentas"},
+   {id:"social_manager",type:"text",l:"¿Quién las maneja hoy y con qué frecuencia publican?",wa:"Quién maneja / frecuencia"},
+   {id:"worked",type:"area",l:"Contenido que mejor les ha funcionado (y que no)",h:"Si puedes, pega enlaces",wa:"Qué funcionó / qué no"},
+   {id:"tone",type:"check",l:"Tono deseado",o:["Lujo sobrio","Lifestyle aspiracional","Educativo / inversión","Cercano / humano","Editorial"],wa:"Tono"},
+   {id:"faces",type:"radio",l:"¿Quién puede salir a cámara?",o:["Equipo de ventas","Dirección","Solo talento contratado","Nadie, solo espacios"],wa:"A cámara"},
+   {id:"spaces",type:"check",l:"Espacios disponibles para grabar",o:["Sala de ventas","Departamento muestra","Amenidades","Obra","Hotel / operador","Drone"],wa:"Espacios para grabar"},
+   {id:"shoot_rules",type:"area",l:"Restricciones para grabar",h:"Horarios, permisos, huéspedes, obra, drone",wa:"Restricciones de grabación"},
+   {id:"ugc",type:"radio",l:"¿Hay compradores o residentes dispuestos a dar testimonio?",o:SI_NO,wa:"Testimonios disponibles"},
+   {id:"refs",type:"area",l:"Cuentas o marcas que les gustan como referencia",wa:"Referencias"}
+  ]},
+ {title:"Pauta (ads)",
+  qs:[
+   {id:"ads_before",type:"radio",l:"¿Han pautado antes?",o:["Sí, activo hoy","Sí, en el pasado","Nunca"],wa:"Pauta previa"},
+   {id:"ads_platforms",type:"check",l:"¿En qué plataformas?",o:["Meta (IG/FB)","Google","TikTok","LinkedIn","Portales inmobiliarios","Ninguna"],wa:"Plataformas"},
+   {id:"ads_results",type:"area",l:"Resultados previos",h:"Inversión, costo por lead, calidad de los leads, qué salió mal",wa:"Resultados previos"},
+   {id:"budget",type:"radio",l:"Presupuesto mensual de pauta (sin honorarios)",o:["Menos de $1,000 USD","$1,000–3,000 USD","$3,000–7,000 USD","Más de $7,000 USD","Por definir"],wa:"Presupuesto mensual"},
+   {id:"budget_more",type:"text",l:"Monto exacto o notas del presupuesto",wa:"Presupuesto detalle"},
+   {id:"bm",type:"radio",l:"¿Tienen Business Manager / Portafolio comercial de Meta a nombre de la empresa?",o:SI_NO,wa:"Business Manager"},
+   {id:"ad_account",type:"radio",l:"¿Quién es dueño de la cuenta publicitaria y del método de pago?",o:["La empresa","Una agencia","Una persona","No existe"],wa:"Dueño cuenta publicitaria"},
+   {id:"pixel",type:"radio",l:"¿El sitio tiene Pixel de Meta / API de conversiones / Google Tag?",o:SI_NO,wa:"Pixel / CAPI"},
+   {id:"landing",type:"url",l:"Sitio web o landing actual",wa:"Sitio / landing"},
+   {id:"landing_edit",type:"radio",l:"¿Podemos crear o editar una landing para la campaña?",o:["Sí","Solo con aprobación de marca","No"],wa:"Editar landing"},
+   {id:"geo",type:"text",l:"Países y ciudades a los que quieren dirigir la pauta",wa:"Segmentación geográfica"}
+  ]},
+ {title:"Marca y legal",
+  qs:[
+   {id:"brand_rules",type:"radio",l:"¿Existe un manual de marca de Viceroy que debamos seguir?",o:SI_NO,wa:"Manual de marca"},
+   {id:"forbidden",type:"area",l:"Lo que nunca se puede decir, mostrar o prometer",h:"Rendimientos garantizados, precios, nombres, comparaciones, fotos de huéspedes…",wa:"Prohibido"},
+   {id:"legal",type:"area",l:"Leyendas legales obligatorias en anuncios",h:"Aviso de privacidad, «imágenes ilustrativas», PROFECO, etc.",wa:"Leyendas legales"},
+   {id:"privacy",type:"url",l:"Enlace al aviso de privacidad",wa:"Aviso de privacidad"}
+  ]},
+ {title:"Materiales y accesos",
+  intro:"Marca lo que pueden enviar esta semana.",
+  qs:[
+   {id:"materials",type:"check",l:"Podemos enviar",o:["Logos y tipografías","Manual de marca","Renders","Video / fotos profesionales","Planos","Brochure","Lista de precios","Avance de obra","Testimonios","Reportes de pauta","Accesos a redes","Acceso a Business Manager","Acceso al CRM"],wa:"Materiales a enviar"},
+   {id:"drive",type:"url",l:"Enlace a carpeta con materiales (Drive, Dropbox)",wa:"Carpeta materiales"},
+   {id:"start",type:"text",l:"Fecha en que quieren ver la primera campaña al aire",wa:"Fecha de arranque"},
+   {id:"report",type:"radio",l:"¿Cómo quieren recibir resultados?",o:["Reporte semanal","Reporte quincenal","Dashboard en vivo","Reunión mensual"],wa:"Reportes"},
+   {id:"final",type:"area",l:"¿Algo más que debamos saber?",wa:"Comentarios finales"}
+  ]}
+];
+
+/* ===== STATE ===== */
+let step = 0, data = {};
+try{ const s = JSON.parse(localStorage.getItem(STORE_KEY)||"null"); if(s){ data=s.data||{}; step=Math.min(s.step||0, STEPS.length); } }catch(e){}
+let ft; const flash=()=>{const el=document.getElementById('saved');el.classList.add('on');clearTimeout(ft);ft=setTimeout(()=>el.classList.remove('on'),1200)};
+const save = () => { try{ localStorage.setItem(STORE_KEY, JSON.stringify({data,step})); flash(); }catch(e){} };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const answered = s => s.qs.some(q => { const v=data[q.id]; return Array.isArray(v)? v.length : (v||'').trim(); });
+
+/* ===== RENDER ===== */
+const form = document.getElementById('form');
+function go(n){ collect(); step=n; save(); render(); }
+function render(){
+  const total = STEPS.length + 1;
+  document.getElementById('bar').style.width = ((step+1)/total*100)+'%';
+  document.getElementById('steplabel').textContent = `Paso ${step+1} de ${total}`;
+  document.getElementById('chips').innerHTML = STEPS.map((s,i)=>`<button type="button" data-s="${i}" class="${i===step?'on':''} ${answered(s)?'done':''}">${i+1}. ${s.title}</button>`).join('')
+    + `<button type="button" data-s="${STEPS.length}" class="${step===STEPS.length?'on':''}">Enviar</button>`;
+  document.querySelectorAll('#chips button').forEach(b => b.onclick = () => go(+b.dataset.s));
+  step < STEPS.length ? renderStep() : renderReview();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderStep(){
+  const s = STEPS[step];
+  let h = `<h2>${s.title}</h2>`;
+  if(s.intro) h += `<p class="intro">${s.intro}</p>`;
+  s.qs.forEach(q => {
+    const v = data[q.id];
+    h += `<div class="q">`;
+    if(q.type==='radio'||q.type==='check'){
+      h += `<label class="t">${q.l}</label>`;
+      if(q.h) h += `<span class="hint">${q.h}</span>`;
+      h += `<div class="opts">` + q.o.map(o => {
+        const on = q.type==='radio' ? v===o : Array.isArray(v)&&v.includes(o);
+        return `<label class="opt"><input type="${q.type==='radio'?'radio':'checkbox'}" name="${q.id}" value="${esc(o)}" ${on?'checked':''}><span>${o}</span></label>`;
+      }).join('') + `</div>`;
+    } else {
+      h += `<label class="t" for="${q.id}">${q.l}</label>`;
+      if(q.h) h += `<span class="hint">${q.h}</span>`;
+      h += q.type==='area'
+        ? `<textarea id="${q.id}" name="${q.id}">${esc(v||'')}</textarea>`
+        : `<input id="${q.id}" name="${q.id}" type="${q.type}" value="${esc(v||'')}" autocomplete="off">`;
+    }
+    h += `</div>`;
+  });
+  h += `<div class="nav"><button type="button" class="btn" id="back" ${step===0?'disabled':''}>Atrás</button>
+        <button type="button" class="btn primary" id="next">${step===STEPS.length-1?'Revisar y enviar':'Siguiente'}</button></div>`;
+  form.innerHTML = h;
+  form.querySelectorAll('input,textarea').forEach(el => el.addEventListener('input', () => { collect(); save(); }));
+  form.querySelectorAll('input[type=radio],input[type=checkbox]').forEach(el => el.addEventListener('change', () => { collect(); save(); }));
+  /* permitir desmarcar un radio tocándolo de nuevo */
+  form.querySelectorAll('input[type=radio]').forEach(el => el.parentElement.addEventListener('mousedown', () => { el.dataset.was = el.checked; }));
+  form.querySelectorAll('input[type=radio]').forEach(el => el.addEventListener('click', () => { if(el.dataset.was==='true'){ el.checked=false; collect(); save(); } }));
+  document.getElementById('back').onclick = () => go(step-1);
+  document.getElementById('next').onclick = () => go(step+1);
+}
+function collect(){
+  if(step >= STEPS.length) return;
+  STEPS[step].qs.forEach(q => {
+    if(q.type==='radio'){ const c = form.querySelector(`input[name="${q.id}"]:checked`); data[q.id] = c?c.value:''; }
+    else if(q.type==='check'){ data[q.id] = [...form.querySelectorAll(`input[name="${q.id}"]:checked`)].map(i=>i.value); }
+    else { const el = form.querySelector(`[name="${q.id}"]`); if(el) data[q.id] = el.value; }
+  });
+}
+function buildMessage(){
+  let m = `*${TITLE}*\n`;
+  STEPS.forEach((s,i) => {
+    const lines = s.qs.map(q => {
+      let v = data[q.id]; if(Array.isArray(v)) v = v.join(', ');
+      v = (v||'').trim(); return v ? `• ${q.wa}: ${v}` : null;
+    }).filter(Boolean);
+    if(lines.length) m += `\n*${i+1}. ${s.title}*\n` + lines.join('\n') + '\n';
+  });
+  return m.trim();
+}
+function renderReview(){
+  const msg = buildMessage();
+  const empty = msg.split('\n').length < 3;
+  form.innerHTML = `<h2>Revisar y enviar</h2>
+    <p class="intro">Este es el resumen. Al tocar el botón verde se abre WhatsApp con todo escrito; solo falta darle enviar.</p>
+    <div class="review">${esc(empty ? 'Todavía no hay respuestas.' : msg)}</div>
+    <div class="actions">
+      <button type="button" class="btn wa" id="wa" ${empty?'disabled':''}>Enviar por WhatsApp</button>
+      <button type="button" class="btn" id="copy" ${empty?'disabled':''}>Copiar respuestas</button>
+      <button type="button" class="btn" id="dl" ${empty?'disabled':''}>Descargar .txt</button>
+    </div>
+    <p class="note">Si WhatsApp no abre o el mensaje llega cortado, usa «Copiar respuestas» y pégalo en el chat. Tu avance queda guardado en este dispositivo.</p>
+    <div class="nav"><button type="button" class="btn" id="back">Atrás</button><span></span></div>`;
+  document.getElementById('back').onclick = () => go(step-1);
+  document.getElementById('wa').onclick = () => {
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+  };
+  document.getElementById('copy').onclick = async (e) => {
+    try{ await navigator.clipboard.writeText(msg); }catch(err){
+      const ta=document.createElement('textarea');ta.value=msg;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();
+    }
+    e.target.textContent = 'Copiado ✓';
+  };
+  document.getElementById('dl').onclick = () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([msg.replace(/\*/g,'')],{type:'text/plain'}));
+    a.download = 'viceroy-onboarding.txt'; a.click();
+  };
+}
+render();
+</script>
+</body>
+</html>
