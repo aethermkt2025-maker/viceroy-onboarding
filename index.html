@@ -79,7 +79,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);margin-top:28px}
 <script>
 /* ===== CONFIG ===== */
 const WHATSAPP_NUMBER = "5219841399317"; // 521 + 10 dígitos (México)
-const STORE_KEY = "viceroy-onboarding-v2";
+const STORE_KEY = "viceroy-onboarding-v3";
 const TITLE = "Viceroy Playa del Carmen — Onboarding estrategia de leads";
 
 /* type: text | tel | email | url | area | radio | check ; wa = etiqueta corta que llega a WhatsApp */
@@ -87,12 +87,13 @@ const SI_NO = ["Sí","No","No sé"];
 const IDIOMAS = ["Español","Inglés","Francés"];
 /* Preguntas por cada rostro de la marca */
 const face = (n, who) => ({title:`Rostro ${n} · ${who}`,
-  intro:`Una de las 3 personas que representan la marca a cámara. Si lo prefieren, cada rostro puede llenar su propia sección.`,
+  intro:`Una de las 3 personas que representan la marca. No aparecerá en todos los videos: solo en los formatos que lo pidan. Si lo prefieren, cada rostro puede llenar su propia sección.`,
   qs:[
    {id:`f${n}_name`,type:"text",l:"Nombre y cargo",wa:"Nombre y cargo"},
    {id:`f${n}_langs`,type:"check",l:"Idiomas en los que puede hablar a cámara con soltura",o:IDIOMAS,wa:"Idiomas a cámara"},
-   {id:`f${n}_fr`,type:"radio",l:"Si habla francés, ¿de qué tipo?",o:["Québécois / canadiense","Francés de Francia","Básico","No habla francés"],wa:"Francés"},
+   {id:`f${n}_fr`,type:"radio",l:"Nivel de francés para hablarle al público canadiense",o:["Nativo / québécois","Fluido","Básico","No habla francés"],wa:"Francés"},
    {id:`f${n}_comfort`,type:"radio",l:"Experiencia frente a cámara",o:["Natural, ya lo hace","Con guion sí","Le cuesta, necesita dirección","Primera vez"],wa:"Experiencia a cámara"},
+   {id:`f${n}_formats`,type:"check",l:"¿En qué formatos puede participar?",o:["Hablando a cámara","Solo voz en off","Aparece sin hablar (lifestyle)","Prefiere no aparecer"],wa:"Formatos en que participa"},
    {id:`f${n}_role`,type:"check",l:"¿Qué papel le queda mejor?",o:["Recorridos / tours","Inversión y números","Lifestyle / Playa del Carmen","Respuestas a preguntas frecuentes","Testimonios / historias de compradores","Llamadas y cierre"],wa:"Papel en contenido"},
    {id:`f${n}_expertise`,type:"area",l:"Temas que domina o historia personal que conecta con el comprador",h:"Ej. vivió en Montreal, ex banquera, mamá que se mudó a Playa…",wa:"Dominio / historia"},
    {id:`f${n}_personal`,type:"text",l:"Cuentas personales (IG, LinkedIn) y si aceptan publicaciones en colaboración",wa:"Cuentas personales / collab"},
@@ -102,7 +103,7 @@ const face = (n, who) => ({title:`Rostro ${n} · ${who}`,
   ]});
 const STEPS = [
  {title:"Equipo y aprobaciones",
-  intro:"Toma unos 25–30 minutos. Nada es obligatorio: lo que no sepan ahora se queda en blanco y lo vemos en la reunión. El contenido se publica bajo la marca, con 3 rostros (dos mujeres y un hombre) y en español, inglés y francés.",
+  intro:"Toma unos 25–30 minutos. Nada es obligatorio: lo que no sepan ahora se queda en blanco y lo vemos en la reunión. El contenido se publica bajo la marca en español, inglés y francés (para el público canadiense). Habrá distintos tipos de video: algunos con uno de los 3 rostros (dos mujeres y un hombre), otros solo con voz en off, tomas del lugar o renders.",
   qs:[
    {id:"name",type:"text",l:"Nombre de quien responde",wa:"Responde"},
    {id:"role",type:"text",l:"Cargo",wa:"Cargo"},
@@ -186,7 +187,9 @@ const STEPS = [
    {id:"social_manager",type:"text",l:"¿Quién maneja hoy las cuentas de la marca y con qué frecuencia publican?",wa:"Quién maneja / frecuencia"},
    {id:"worked",type:"area",l:"Contenido que mejor les ha funcionado (y que no)",h:"Si puedes, pega enlaces",wa:"Qué funcionó / qué no"},
    {id:"tone",type:"check",l:"Tono deseado",o:["Lujo sobrio","Lifestyle aspiracional","Educativo / inversión","Cercano / humano","Editorial"],wa:"Tono"},
-   {id:"faces_together",type:"radio",l:"¿Los 3 rostros pueden grabar juntos (diálogos, dúos)?",o:["Sí","A veces","No"],wa:"Rostros juntos"},
+   {id:"video_types",type:"check",l:"Tipos de video que les gustaría ver en la mezcla",h:"No todos llevan rostro. Marquen todos los que les interesen",o:["Un rostro a cámara","Dos rostros en diálogo","Voz en off con tomas del lugar","Solo tomas + texto en pantalla","Recorridos sin rostro","Renders / animación","Testimonios de compradores","Lifestyle de Playa del Carmen","Avance de obra"],wa:"Tipos de video"},
+   {id:"video_no",type:"text",l:"¿Algún formato que no quieran?",wa:"Formatos a evitar"},
+   {id:"fr_format",type:"radio",l:"Videos en francés: ¿cómo los producimos?",o:["Con un rostro que hable francés","Voz en off en francés","Subtítulos en francés","Combinación"],wa:"Producción en francés"},
    {id:"wardrobe",type:"area",l:"Vestuario y estilo de los rostros",h:"Uniforme, colores de marca, nivel de formalidad",wa:"Vestuario"},
    {id:"spaces",type:"check",l:"Espacios disponibles para grabar",o:["Sala de ventas","Departamento muestra","Amenidades","Obra","Hotel / operador","Drone"],wa:"Espacios para grabar"},
    {id:"shoot_rules",type:"area",l:"Restricciones para grabar",h:"Horarios, permisos, huéspedes, obra, drone",wa:"Restricciones de grabación"},
