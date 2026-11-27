@@ -79,14 +79,30 @@ footer{text-align:center;font-size:12px;color:var(--muted);margin-top:28px}
 <script>
 /* ===== CONFIG ===== */
 const WHATSAPP_NUMBER = "5219841399317"; // 521 + 10 dígitos (México)
-const STORE_KEY = "viceroy-onboarding-v1";
+const STORE_KEY = "viceroy-onboarding-v2";
 const TITLE = "Viceroy Playa del Carmen — Onboarding estrategia de leads";
 
 /* type: text | tel | email | url | area | radio | check ; wa = etiqueta corta que llega a WhatsApp */
 const SI_NO = ["Sí","No","No sé"];
+const IDIOMAS = ["Español","Inglés","Francés"];
+/* Preguntas por cada rostro de la marca */
+const face = (n, who) => ({title:`Rostro ${n} · ${who}`,
+  intro:`Una de las 3 personas que representan la marca a cámara. Si lo prefieren, cada rostro puede llenar su propia sección.`,
+  qs:[
+   {id:`f${n}_name`,type:"text",l:"Nombre y cargo",wa:"Nombre y cargo"},
+   {id:`f${n}_langs`,type:"check",l:"Idiomas en los que puede hablar a cámara con soltura",o:IDIOMAS,wa:"Idiomas a cámara"},
+   {id:`f${n}_fr`,type:"radio",l:"Si habla francés, ¿de qué tipo?",o:["Québécois / canadiense","Francés de Francia","Básico","No habla francés"],wa:"Francés"},
+   {id:`f${n}_comfort`,type:"radio",l:"Experiencia frente a cámara",o:["Natural, ya lo hace","Con guion sí","Le cuesta, necesita dirección","Primera vez"],wa:"Experiencia a cámara"},
+   {id:`f${n}_role`,type:"check",l:"¿Qué papel le queda mejor?",o:["Recorridos / tours","Inversión y números","Lifestyle / Playa del Carmen","Respuestas a preguntas frecuentes","Testimonios / historias de compradores","Llamadas y cierre"],wa:"Papel en contenido"},
+   {id:`f${n}_expertise`,type:"area",l:"Temas que domina o historia personal que conecta con el comprador",h:"Ej. vivió en Montreal, ex banquera, mamá que se mudó a Playa…",wa:"Dominio / historia"},
+   {id:`f${n}_personal`,type:"text",l:"Cuentas personales (IG, LinkedIn) y si aceptan publicaciones en colaboración",wa:"Cuentas personales / collab"},
+   {id:`f${n}_leads`,type:"radio",l:"¿Atiende leads directamente?",o:["Sí, es asesor(a) de ventas","Solo en su idioma","No, solo es rostro"],wa:"Atiende leads"},
+   {id:`f${n}_avail`,type:"text",l:"Disponibilidad para grabar",h:"Días y horarios",wa:"Disponibilidad"},
+   {id:`f${n}_limits`,type:"area",l:"Límites: lo que no quiere hacer o mostrar",h:"Bailes, tendencias, familia, vestuario, temas…",wa:"Límites"}
+  ]});
 const STEPS = [
  {title:"Equipo y aprobaciones",
-  intro:"Toma unos 20–25 minutos. Nada es obligatorio: lo que no sepan ahora se queda en blanco y lo vemos en la reunión.",
+  intro:"Toma unos 25–30 minutos. Nada es obligatorio: lo que no sepan ahora se queda en blanco y lo vemos en la reunión. El contenido se publica bajo la marca, con 3 rostros (dos mujeres y un hombre) y en español, inglés y francés.",
   qs:[
    {id:"name",type:"text",l:"Nombre de quien responde",wa:"Responde"},
    {id:"role",type:"text",l:"Cargo",wa:"Cargo"},
@@ -97,6 +113,20 @@ const STEPS = [
    {id:"meet",type:"radio",l:"Cadencia de reuniones que prefieren",o:["Semanal","Quincenal","Mensual"],wa:"Cadencia reuniones"},
    {id:"devco",type:"text",l:"Desarrolladora, comercializadora y operador (nombres oficiales)",h:"Para citar correctamente en contenido y anuncios",wa:"Desarrolladora / comercializadora"}
   ]},
+ {title:"Operar bajo la marca",
+  intro:"Vamos a publicar, responder y pautar desde las cuentas de la marca. Aquí definimos accesos y voz.",
+  qs:[
+   {id:"brand_accounts",type:"area",l:"Cuentas oficiales de la marca y usuario",h:"Instagram, Facebook, TikTok, YouTube, LinkedIn. ¿Una cuenta para los 3 idiomas o una por idioma?",wa:"Cuentas de la marca"},
+   {id:"account_split",type:"radio",l:"¿Cómo quieren organizar los idiomas en redes?",o:["Una cuenta con los 3 idiomas","Una cuenta por idioma","Cuenta principal + subtítulos","Lo definimos juntos"],wa:"Estructura por idioma"},
+   {id:"access",type:"radio",l:"¿Pueden darnos acceso de administrador / socio (no contraseñas) a las cuentas y al portafolio de Meta?",o:SI_NO,wa:"Acceso como socio"},
+   {id:"brand_voice",type:"area",l:"¿Cómo habla la marca? Palabras que sí y palabras que no",h:"¿Tutea o usa «usted»? ¿Vous o tu en francés? ¿Emojis?",wa:"Voz de la marca"},
+   {id:"dm_owner",type:"area",l:"¿Quién responde DMs y comentarios en cada idioma, y en qué horario?",wa:"Respuesta DMs por idioma"},
+   {id:"translations",type:"radio",l:"¿Quién revisa los textos en inglés y francés antes de publicar?",o:["Alguien del equipo","Un traductor externo","Lo hacemos nosotros","Nadie hoy"],wa:"Revisión de traducciones"},
+   {id:"lang_mix",type:"text",l:"Peso de cada idioma en el contenido (aprox.)",h:"Ej. 40% español · 30% inglés · 30% francés",wa:"Mezcla de idiomas"}
+  ]},
+ face(1,"Mujer"),
+ face(2,"Mujer"),
+ face(3,"Hombre"),
  {title:"El producto",
   qs:[
    {id:"stage",type:"radio",l:"Etapa del proyecto",o:["Preventa","En construcción","Entrega inmediata","Mixto"],wa:"Etapa"},
@@ -126,9 +156,10 @@ const STEPS = [
   ]},
  {title:"Comprador ideal",
   qs:[
-   {id:"countries",type:"check",l:"¿De dónde vienen los compradores?",o:["México","EE. UU.","Canadá","Europa","Latinoamérica","Otro"],wa:"Países"},
-   {id:"cities",type:"text",l:"Ciudades o estados que más compran",wa:"Ciudades top"},
-   {id:"languages",type:"check",l:"Idiomas del contenido y de los anuncios",o:["Español","Inglés","Francés","Otro"],wa:"Idiomas"},
+   {id:"countries",type:"check",l:"¿De dónde vienen los compradores?",o:["México","EE. UU.","Canadá (Quebec)","Canadá (resto)","Europa","Latinoamérica","Otro"],wa:"Países"},
+   {id:"cities",type:"text",l:"Ciudades o estados que más compran",h:"Ej. Montreal, Toronto, CDMX, Monterrey, Texas",wa:"Ciudades top"},
+   {id:"canada",type:"area",l:"Compradores canadienses: ¿qué los diferencia?",h:"Temporada (snowbirds), motivo, dudas sobre impuestos o fideicomiso, cómo llegan",wa:"Comprador canadiense"},
+   {id:"lang_buyer",type:"text",l:"¿Qué idioma habla cada tipo de comprador?",h:"Ej. quebequenses en francés, ontarianos y estadounidenses en inglés, mexicanos en español",wa:"Idioma por comprador"},
    {id:"motive",type:"check",l:"Motivo principal de compra",o:["Inversión / renta","Segunda casa","Vivir / retiro","Patrimonio familiar"],wa:"Motivo de compra"},
    {id:"profile",type:"area",l:"Describe a tus últimos 3–5 compradores",h:"Edad, profesión, familia, cómo llegaron, qué los convenció",wa:"Últimos compradores"},
    {id:"objections",type:"area",l:"Objeciones más frecuentes",h:"Precio, confianza, distancia, entrega, inseguridad, impuestos…",wa:"Objeciones"},
@@ -152,11 +183,11 @@ const STEPS = [
   ]},
  {title:"Redes y contenido orgánico",
   qs:[
-   {id:"socials",type:"area",l:"Cuentas existentes y usuario",h:"Instagram, Facebook, TikTok, YouTube, LinkedIn…",wa:"Cuentas"},
-   {id:"social_manager",type:"text",l:"¿Quién las maneja hoy y con qué frecuencia publican?",wa:"Quién maneja / frecuencia"},
+   {id:"social_manager",type:"text",l:"¿Quién maneja hoy las cuentas de la marca y con qué frecuencia publican?",wa:"Quién maneja / frecuencia"},
    {id:"worked",type:"area",l:"Contenido que mejor les ha funcionado (y que no)",h:"Si puedes, pega enlaces",wa:"Qué funcionó / qué no"},
    {id:"tone",type:"check",l:"Tono deseado",o:["Lujo sobrio","Lifestyle aspiracional","Educativo / inversión","Cercano / humano","Editorial"],wa:"Tono"},
-   {id:"faces",type:"radio",l:"¿Quién puede salir a cámara?",o:["Equipo de ventas","Dirección","Solo talento contratado","Nadie, solo espacios"],wa:"A cámara"},
+   {id:"faces_together",type:"radio",l:"¿Los 3 rostros pueden grabar juntos (diálogos, dúos)?",o:["Sí","A veces","No"],wa:"Rostros juntos"},
+   {id:"wardrobe",type:"area",l:"Vestuario y estilo de los rostros",h:"Uniforme, colores de marca, nivel de formalidad",wa:"Vestuario"},
    {id:"spaces",type:"check",l:"Espacios disponibles para grabar",o:["Sala de ventas","Departamento muestra","Amenidades","Obra","Hotel / operador","Drone"],wa:"Espacios para grabar"},
    {id:"shoot_rules",type:"area",l:"Restricciones para grabar",h:"Horarios, permisos, huéspedes, obra, drone",wa:"Restricciones de grabación"},
    {id:"ugc",type:"radio",l:"¿Hay compradores o residentes dispuestos a dar testimonio?",o:SI_NO,wa:"Testimonios disponibles"},
@@ -174,19 +205,22 @@ const STEPS = [
    {id:"pixel",type:"radio",l:"¿El sitio tiene Pixel de Meta / API de conversiones / Google Tag?",o:SI_NO,wa:"Pixel / CAPI"},
    {id:"landing",type:"url",l:"Sitio web o landing actual",wa:"Sitio / landing"},
    {id:"landing_edit",type:"radio",l:"¿Podemos crear o editar una landing para la campaña?",o:["Sí","Solo con aprobación de marca","No"],wa:"Editar landing"},
-   {id:"geo",type:"text",l:"Países y ciudades a los que quieren dirigir la pauta",wa:"Segmentación geográfica"}
+   {id:"geo",type:"text",l:"Países y ciudades a los que quieren dirigir la pauta",wa:"Segmentación geográfica"},
+   {id:"budget_lang",type:"text",l:"¿Cómo repartir el presupuesto por idioma o mercado?",h:"Ej. 40% Quebec en francés · 30% EE. UU./Canadá en inglés · 30% México",wa:"Presupuesto por idioma"},
+   {id:"landing_lang",type:"radio",l:"¿La landing / sitio existe en los 3 idiomas?",o:["Sí, ES/EN/FR","Solo ES/EN","Solo uno","No hay landing"],wa:"Landing por idioma"}
   ]},
  {title:"Marca y legal",
   qs:[
    {id:"brand_rules",type:"radio",l:"¿Existe un manual de marca de Viceroy que debamos seguir?",o:SI_NO,wa:"Manual de marca"},
    {id:"forbidden",type:"area",l:"Lo que nunca se puede decir, mostrar o prometer",h:"Rendimientos garantizados, precios, nombres, comparaciones, fotos de huéspedes…",wa:"Prohibido"},
-   {id:"legal",type:"area",l:"Leyendas legales obligatorias en anuncios",h:"Aviso de privacidad, «imágenes ilustrativas», PROFECO, etc.",wa:"Leyendas legales"},
+   {id:"legal",type:"area",l:"Leyendas legales obligatorias en anuncios",h:"Aviso de privacidad, «imágenes ilustrativas», PROFECO, etc. ¿Existen también en inglés y francés?",wa:"Leyendas legales"},
+   {id:"faces_rights",type:"radio",l:"¿Los 3 rostros firmaron autorización de uso de imagen para contenido y anuncios?",o:["Sí","No","Lo gestionamos"],wa:"Autorización de imagen"},
    {id:"privacy",type:"url",l:"Enlace al aviso de privacidad",wa:"Aviso de privacidad"}
   ]},
  {title:"Materiales y accesos",
   intro:"Marca lo que pueden enviar esta semana.",
   qs:[
-   {id:"materials",type:"check",l:"Podemos enviar",o:["Logos y tipografías","Manual de marca","Renders","Video / fotos profesionales","Planos","Brochure","Lista de precios","Avance de obra","Testimonios","Reportes de pauta","Accesos a redes","Acceso a Business Manager","Acceso al CRM"],wa:"Materiales a enviar"},
+   {id:"materials",type:"check",l:"Podemos enviar",o:["Logos y tipografías","Manual de marca","Renders","Video / fotos profesionales","Planos","Brochure (ES/EN/FR)","Fotos de los 3 rostros","Lista de precios","Avance de obra","Testimonios","Reportes de pauta","Accesos a redes","Acceso a Business Manager","Acceso al CRM"],wa:"Materiales a enviar"},
    {id:"drive",type:"url",l:"Enlace a carpeta con materiales (Drive, Dropbox)",wa:"Carpeta materiales"},
    {id:"start",type:"text",l:"Fecha en que quieren ver la primera campaña al aire",wa:"Fecha de arranque"},
    {id:"report",type:"radio",l:"¿Cómo quieren recibir resultados?",o:["Reporte semanal","Reporte quincenal","Dashboard en vivo","Reunión mensual"],wa:"Reportes"},
